@@ -1,0 +1,11 @@
+Date = ADDCOLUMNS(CALENDAR(DATE(2025,1,1), DATE(2026,12,31)), "Year", YEAR([Date]), "Month", FORMAT([Date], "YYYY-MM"))
+
+Total Paid = SUM(fact_cost_monthly[paid_amount])
+Expected Cost = SUM(fact_cost_monthly[expected_amount])
+Variance = [Total Paid] - [Expected Cost]
+Variance % = DIVIDE([Variance], [Expected Cost])
+Claims = SUM(fact_cost_monthly[claim_count])
+Cost per Claim = DIVIDE([Total Paid], [Claims])
+Overpaid Claim % = DIVIDE(SUM(fact_cost_monthly[overpaid_claims]), [Claims])
+Paid PY = CALCULATE([Total Paid], SAMEPERIODLASTYEAR('Date'[Date]))
+Paid YoY % = DIVIDE([Total Paid] - [Paid PY], [Paid PY])

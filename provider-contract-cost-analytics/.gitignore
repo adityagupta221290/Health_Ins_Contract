@@ -1,0 +1,6 @@
+.databricks/
+*.pbix
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.csv
+.env

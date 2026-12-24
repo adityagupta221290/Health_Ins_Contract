@@ -1,0 +1,8 @@
+bundle:
+  name: provider-contract-cost-analytics
+include:
+  - resources/*.yml
+targets:
+  dev:
+    default: true
+    mode: development
