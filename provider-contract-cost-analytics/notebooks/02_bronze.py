@@ -1,5 +1,4 @@
 # Databricks notebook source
-# Bronze: raw data as received (all strings) plus load metadata
 # MAGIC %run ./_common
 
 # COMMAND ----------

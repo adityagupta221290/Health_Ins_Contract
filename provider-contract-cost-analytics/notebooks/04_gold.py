@@ -1,5 +1,4 @@
 # Databricks notebook source
-# Gold: star schema for Power BI plus summary tables. Variance = paid - contracted expectation.
 # MAGIC %run ./_common
 
 # COMMAND ----------
@@ -48,3 +47,18 @@ silver_paid = s("claims").agg(F.sum("paid_amount")).first()[0]
 gold_paid = g.agg(F.sum("paid_amount")).first()[0]
 log_check("gold", "fact_cost_monthly", "paid_amount_reconciles",
           0 if silver_paid == gold_paid else 1, 1, "CRITICAL")
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT * FROM provider_cost.audit.dq_results ORDER BY run_ts DESC;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT reject_reason, COUNT(*) FROM provider_cost.silver.claims_rejected GROUP BY 1;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT * FROM provider_cost.gold.cost_by_region;

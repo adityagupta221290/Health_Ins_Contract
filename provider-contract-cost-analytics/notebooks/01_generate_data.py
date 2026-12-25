@@ -1,6 +1,6 @@
 # Databricks notebook source
 # Creates SYNTHETIC CSV files with deliberate dirty data. No real patient or provider data.
-# MAGIC %run ./_common
+%run ./_common
 
 # COMMAND ----------
 

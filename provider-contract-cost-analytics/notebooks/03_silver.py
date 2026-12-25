@@ -1,5 +1,4 @@
 # Databricks notebook source
-# Silver: standardise, type, dedupe, validate. Bad rows are quarantined, not silently dropped.
 # MAGIC %run ./_common
 
 # COMMAND ----------
